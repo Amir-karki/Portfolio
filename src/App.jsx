@@ -31,15 +31,14 @@ const PROFILE = {
   },
 };
 
-const PROJECTS = [
-  {
-    title: "Web Scraping with BeautifulSoup",
+const PROJECTS = [{
+    title: "OS Processes Scheduling Viz",
     blurb:
-      "Collected structured data from the web using Python, requests, and BeautifulSoup; cleaned and exported for downstream analysis.",
-    tags: ["Python", "Web Scraping", "BeautifulSoup"],
-    href:
-      "https://github.com/Amir-karki/Learning-Machine-Learning/blob/main/Web-Scraping.ipynb",
+      "Visualize the process execution time taken by different CPU processes",
+    tags: ["Visualization", "Matplotlib", "Analysis"],
+    href: "https://os-process-scheduling-simulation.onrender.com/", 
   },
+  ,
   {
     title: "Quiz Management System (MySQL)",
     blurb:
@@ -60,7 +59,7 @@ const PROJECTS = [
     blurb:
       "Classic ML classification project experimenting with logistic regression, trees, and ensembles on Kaggle's Titanic dataset.",
     tags: ["Machine Learning", "scikit-learn", "Classification"],
-    href: "#", // TODO: add repo link if available
+    href: "https://github.com/Amir-karki/Learning-Machine-Learning/blob/main/titanic-using-pipeline.ipynb", 
   },
 ];
 
@@ -262,7 +261,7 @@ export default function Portfolio() {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="mb-4 text-sm tracking-widest text-neutral-600 dark:text-neutral-400"
           >
-            PORTFOLIO — 2025
+            PORTFOLIO — 2026
           </motion.p>
           
           <motion.div
