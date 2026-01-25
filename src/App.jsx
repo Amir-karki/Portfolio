@@ -570,7 +570,7 @@ export default function Portfolio() {
           <ContactCard
             icon={<Linkedin className="h-5 w-5" />}
             label="LinkedIn"
-            value="a_for.amir"
+            value="Amir karki"
             href={PROFILE.socials.linkedin}
           />
         </motion.div>
