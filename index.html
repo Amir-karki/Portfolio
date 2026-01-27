@@ -19,7 +19,8 @@
       })();
     </script>
 
-    <!-- 2) Load Tailwind CDN with proper config -->
+
+    <!-- Tailwind CDN (runtime) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -28,6 +29,28 @@
           extend: {}
         }
       }
+    </script>
+    <!-- Tailwind CSS fallback for script/content blockers -->
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.14/dist/tailwind.min.css" onload="this.rel='stylesheet'">
+    <noscript>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.14/dist/tailwind.min.css">
+    </noscript>
+    <script>
+      (function () {
+        const FALLBACK_URL = 'https://cdn.jsdelivr.net/npm/tailwindcss@3.4.14/dist/tailwind.min.css';
+        function injectFallback() {
+          if (window.tailwind?.config) return; // CDN script loaded fine
+          if (document.getElementById('tw-fallback')) return;
+          const link = document.createElement('link');
+          link.id = 'tw-fallback';
+          link.rel = 'stylesheet';
+          link.href = FALLBACK_URL;
+          document.head.appendChild(link);
+        }
+        // Try shortly after start and once on load
+        setTimeout(injectFallback, 1200);
+        window.addEventListener('load', injectFallback, { once: true });
+      })();
     </script>
   
     <!-- Background animations (pure CSS, low-CPU) -->

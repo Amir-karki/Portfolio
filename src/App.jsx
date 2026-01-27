@@ -14,9 +14,7 @@ import {
   Tag,
 } from "lucide-react";
 
-// -----------------------
-// Editable content (just tweak these objects and you're done)
-// -----------------------
+
 const PROFILE = {
   name: "Amir Karki",
   title: "Data Scientist & Machine Learning Enthusiast",
@@ -26,8 +24,8 @@ const PROFILE = {
   location: "Vancouver, British Columbia, Canada",
   socials: {
     github: "https://github.com/Amir-karki",
-    linkedin: "https://www.linkedin.com/in/amir-karki-133903214/", // TODO: add your LinkedIn URL
-    instagram: "https://www.instagram.com/a_for.amir/", // TODO: add your Instagram URL
+    linkedin: "https://www.linkedin.com/in/amir-karki-133903214/", 
+    instagram: "https://www.instagram.com/a_for.amir/", 
   },
 };
 
@@ -54,13 +52,13 @@ const PROJECTS = [{
     href:
       "https://public.tableau.com/app/profile/amir.karki/viz/TableauDashboard_17318863055700/SuperstoreDashboard?publish=yes",
   },
-  {
-    title: "Titanic Survival Prediction",
-    blurb:
-      "Classic ML classification project experimenting with logistic regression, trees, and ensembles on Kaggle's Titanic dataset.",
-    tags: ["Machine Learning", "scikit-learn", "Classification"],
-    href: "https://github.com/Amir-karki/Learning-Machine-Learning/blob/main/titanic-using-pipeline.ipynb", 
-  },
+   {
+  title: "Digit Classifier (TensorFlow + FastAPI)",
+  blurb:
+    "Handwritten digit recognition demo: a TensorFlow CNN trained on MNIST and served via FastAPI, with a lightweight HTML/JS canvas UI for drawing or uploading digits and returning predictions + confidence.",
+  tags: ["Computer Vision", "CNN", "TensorFlow", "FastAPI", "MNIST", "Hugging Face Spaces"],
+  href: "https://huggingface.co/spaces/LeoAmir/digit-classifier",
+},
 ];
 
 const SKILLS = [
@@ -75,10 +73,6 @@ const SKILLS = [
   {
     group: "Databases",
     items: ["MySQL", "MongoDB"],
-  },
-  {
-    group: "Web Scraping",
-    items: ["BeautifulSoup"],
   },
   {
     group: "Visualization",
@@ -103,18 +97,19 @@ const SKILLS = [
       "KNN",
     ],
   },
+  {
+    group: "Deep Learning",
+    items: ["Neural Networks", "BackPropagation", "CNNs", "RNNs/LSTM"],
+  },
 ];
 
 const LEARNING = [
-  "Deep Learning",
-  "LLMs & Prompting",
+  "RAG systems",
+  "AI Agents",
   "MLOps fundamentals",
-  "Generative AI for analytics",
 ];
 
-// -----------------------
-// Helpers
-// -----------------------
+
 const cn = (...classes) => classes.filter(Boolean).join(" ");
 
 const fadeIn = {
@@ -152,9 +147,7 @@ const staggerContainer = {
 const gradientText =
   "bg-gradient-to-r from-fuchsia-400 via-sky-400 to-emerald-400 bg-clip-text text-transparent";
 
-// -----------------------
-// Main component
-// -----------------------
+
 export default function Portfolio() {
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") return "light";
@@ -351,7 +344,7 @@ export default function Portfolio() {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 gap-4 md:grid-cols-3"
         >
-          <InfoCard label="Open‑source repos" value="10" hint="on GitHub" />
+          <InfoCard label="Open‑source repos" value="16" hint="on GitHub" />
           <InfoCard label="Focus" value="Data • ML • Viz" hint="Python, SQL, Tableau" />
           <InfoCard label="Exploring" value="LLMs & MLOps" hint="learning journey" />
         </motion.div>
@@ -633,9 +626,7 @@ export default function Portfolio() {
   );
 }
 
-// -----------------------
-// UI building blocks
-// -----------------------
+
 function SiteChrome({ theme, setTheme }) {
   const nav = [
     { href: "#home", label: "Home" },
