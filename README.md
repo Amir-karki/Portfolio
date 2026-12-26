@@ -1,11 +1,11 @@
-# React + Vite
+# amirkarki.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio: a single self-contained page (`index.html`) built with Vite and deployed on Vercel.
 
-Currently, two official plugins are available:
+```
+npm install
+npm run dev
+npm run build
+```
 
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-
+Files in `public/` (resume, social preview image) are served as they are.

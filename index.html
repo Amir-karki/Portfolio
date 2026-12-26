@@ -1,29 +1,563 @@
 <!doctype html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./src/assets/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amir Karki — Portfolio</title>
-
-    <!-- Pre-apply theme before first paint to avoid flash -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (t === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
-            // default to dark if no preference stored or stored as dark
-            document.documentElement.classList.add('dark');
-          }
-        } catch(e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amir Karki — ML / AI Engineer</title>
+<meta name="description" content="ML / AI engineer in Vancouver, BC. MLOps on AWS, multi-agent AI governance, and a GPT built from scratch in PyTorch.">
+<link rel="canonical" href="https://www.amirkarki.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230A0C0B'/%3E%3Cpath d='M10 16C22 20 24 46 34 48s14 3 20 3' fill='none' stroke='%23C8F04A' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.amirkarki.com/">
+<meta property="og:title" content="Amir Karki — ML / AI Engineer">
+<meta property="og:description" content="ML / AI engineer in Vancouver, BC. MLOps on AWS, multi-agent AI governance, and a GPT built from scratch in PyTorch.">
+<meta property="og:image" content="https://www.amirkarki.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#0A0C0B}
+html{scroll-behavior:smooth}
+a{color:#ECEFEA}a:hover{color:#FFFFFF}
+button{font:inherit;cursor:pointer}
+::selection{background:#C8F04A;color:#0A0C0B}
+:focus-visible{outline:2px solid #C8F04A;outline-offset:3px}
+.cursor{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.8s cubic-bezier(.2,.7,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lift{transition:transform .18s ease}
+.lift:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.cursor,.pulse{animation:none}.draw path{animation:none;stroke-dashoffset:0}.lift{transition:none}.lift:hover{transform:none}}
+section{scroll-margin-top:72px}
+@media (max-width:760px){header{position:static !important}nav{gap:0 16px !important}section{scroll-margin-top:8px}}
+</style>
+</head>
+<body>
+<noscript>
+<div style="color:#ECEFEA;font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:40px 20px">
+<h1>Amir Karki — ML / AI Engineer</h1>
+<p>Vancouver, BC. Open to ML Engineer, AI Engineer and Data Scientist roles.</p>
+<p><a href="mailto:karkiamir417@gmail.com">karkiamir417@gmail.com</a> · <a href="https://github.com/Amir-karki">GitHub</a> · <a href="https://www.linkedin.com/in/amirkarki">LinkedIn</a> · <a href="/resume.pdf">Resume (PDF)</a></p>
+<p>This portfolio is interactive; turn on JavaScript to explore it.</p>
+</div>
+</noscript>
+<div id="app"></div>
+<template id="tpl">
+<div style="background-color: #0A0C0B; background-image: linear-gradient(rgba(236,239,234,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(236,239,234,0.035) 1px, transparent 1px); background-size: 56px 56px; color: #ECEFEA; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(10,12,11,0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #232825">
+<div style="max-width: 1180px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(20px, 4vw, 40px); min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px">
+<a href="#top" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; text-decoration: none; padding: 12px 0">amir-karki<span style="color: {{accent}}">.ckpt</span></a>
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">
+<a href="#ask" style="text-decoration: none; padding: 12px 0; color: #9AA39C">ask</a>
+<a href="#runs" style="text-decoration: none; padding: 12px 0; color: #9AA39C">runs</a>
+<a href="#weights" style="text-decoration: none; padding: 12px 0; color: #9AA39C">weights</a>
+<a href="#log" style="text-decoration: none; padding: 12px 0; color: #9AA39C">log</a>
+<a href="#card" style="text-decoration: none; padding: 12px 0; color: #9AA39C">model card</a>
+<a href="#deploy" style="text-decoration: none; padding: 12px 0; color: #9AA39C">deploy</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9AA39C; padding: 8px 0">
+<span>explored {{pct}}%</span>
+<div role="progressbar" aria-label="Portfolio explored" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="width: 120px; height: 6px; background: #232825; border-radius: 3px; overflow: hidden"><div style="height: 100%; width: {{pct}}%; background: {{accent}}; transition: width 400ms ease"></div></div>
+</div>
+</div>
+</header>
+<div style="max-width: 1180px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(20px, 4vw, 40px)">
+<section id="top" style="padding: clamp(56px, 9vw, 120px) 0 clamp(72px, 9vw, 128px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 48px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 28px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C">
+<span class="pulse" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{accent}}; display: block"></span>
+<span>status: open to ML / AI roles · Vancouver, BC</span>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: clamp(76px, 13vw, 184px); line-height: 0.84; letter-spacing: -0.055em; display: flex; flex-direction: column"><span>AMIR</span><span style="color: transparent; -webkit-text-stroke: 2px #ECEFEA">KARKI</span></h1>
+<p style="margin: 0; max-width: 520px; font-size: 20px; line-height: 1.5; color: #C9CFC9; text-wrap: pretty">ML / AI engineer. I build models, the agents around them, and the pipelines that ship them.</p>
+<div style="background: #111412; border: 1px solid #232825; border-radius: 6px; padding: 18px 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; line-height: 1.7; display: flex; flex-direction: column; gap: 4px">
+<span style="color: #9AA39C"><span style="color: {{accent}}">&gt;&gt;&gt;</span> amir.generate(temperature=0.8)</span>
+<span style="min-height: 52px; color: #ECEFEA">{{heroText}}<span class="cursor" aria-hidden="true" style="color: {{accent}}">▍</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="lift" href="#ask" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: {{accent}}; color: #0A0C0B; font-weight: 600; text-decoration: none; border-radius: 4px">Ask the model ↓</a>
+<a class="lift" href="#runs" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid #3A413C; font-weight: 500; text-decoration: none; border-radius: 4px">Inspect the runs</a>
+</div>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C; text-wrap: pretty">The <span style="color: {{accent}}">explored</span> bar up top fills as you ask questions and open project stages. Reach 100% to unlock the last message.</p>
+</div>
+<div style="background: #111412; border: 1px solid #232825; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9AA39C"><span>run: amir-karki</span><span>loss ↓</span></div>
+<svg class="draw" aria-hidden="true" viewBox="0 0 600 320" preserveAspectRatio="none" style="width: 100%; height: 280px; display: block; fill: none; stroke-linecap: round; stroke-linejoin: round"><path pathLength="1" d="M0 22 L18 40 L30 34 L46 70 L60 62 L76 104 L92 98 L108 140 L126 132 L142 168 L160 160 L178 190 L198 184 L220 208 L244 202 L268 224 L292 220 L320 238 L350 234 L380 250 L410 247 L444 260 L480 258 L516 268 L556 266 L600 272" style="stroke: #3A413C; stroke-width: 2"></path><path pathLength="1" d="M0 30 C 70 60, 110 170, 200 200 S 380 252, 600 268" style="stroke: {{accent}}; stroke-width: 3"></path></svg>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9AA39C; border-top: 1px solid #232825; padding-top: 12px"><span>checkpoint: Dec 2026</span><span>4 runs shipped · ready to deploy</span></div>
+</div>
+</section>
+<section id="ask" style="border-top: 1px solid #232825; padding: clamp(56px, 8vw, 104px) 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: {{accent}}">01 / ask</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 0.95; letter-spacing: -0.04em">Ask the model.</h2>
+<p style="margin: 0; color: #C9CFC9; text-wrap: pretty">Pick a question. Every answer comes from something I have actually built or done, and links straight to the evidence.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{qs}}" as="item" hint-placeholder-count="5">
+<button class="lift" type="button" onClick="{{item.ask}}" aria-pressed="{{item.pressed}}" style="min-height: 56px; padding: 14px 18px; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-radius: 4px; border: 1px solid {{item.bd}}; background: {{item.bg}}; color: {{item.fg}}; font-size: 16px; font-weight: 500"><span>{{item.q}}</span><span aria-hidden="true" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">{{item.mark}}</span></button>
+</sc-for>
+</div>
+<div style="background: #111412; border: 1px solid #232825; border-radius: 6px; padding: 24px; min-height: 280px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{qIdle}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; color: #9AA39C">&gt; waiting for a prompt<span class="cursor" aria-hidden="true">_</span></p>
+</sc-if>
+<sc-if value="{{qActive}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #9AA39C">&gt; {{qText}}</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.55; text-wrap: pretty">{{qAnswer}}<span class="cursor" aria-hidden="true" style="color: {{accent}}">▍</span></p>
+<sc-if value="{{qDone}}" hint-placeholder-val="{{ false }}">
+<a href="{{qHref}}" onClick="{{qEvidence}}" style="align-self: flex-start; padding: 10px 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: {{accent}}; text-underline-offset: 5px">{{qEvidenceLabel}} →</a>
+</sc-if>
+</sc-if>
+</div>
+</div>
+</section>
+<section id="runs" style="border-top: 1px solid #232825; padding: clamp(56px, 8vw, 104px) 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: {{accent}}">02 / runs</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 0.95; letter-spacing: -0.04em">Experiments.</h2>
+<p style="margin: 0; color: #C9CFC9; text-wrap: pretty">Four runs, broken into stages with my part in each. Open every stage. The meter at the top is keeping score.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{runs}}" as="item" hint-placeholder-count="4">
+<button class="lift" type="button" onClick="{{item.open}}" aria-pressed="{{item.pressed}}" style="min-height: 132px; padding: 18px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; border-radius: 4px; border: 1px solid {{item.bd}}; background: {{item.bg}}; color: {{item.fg}}">
+<span style="display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{item.sub}}"><span>{{item.code}}</span><span>{{item.progress}}</span></span>
+<span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em">{{item.title}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{item.sub}}">{{item.status}}</span>
+</button>
+</sc-for>
+</div>
+<article style="background: #111412; border: 1px solid #232825; border-radius: 6px; padding: clamp(20px, 4vw, 40px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 820px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C">{{runCode}} · {{runKicker}}</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 46px); line-height: 1.02; letter-spacing: -0.03em">{{runTitle}}</h3>
+<p style="margin: 0; color: #C9CFC9; font-size: 18px; text-wrap: pretty">{{runBlurb}}</p>
+</div>
+<div role="group" aria-label="Pipeline stages" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{stages}}" as="st" hint-placeholder-count="5">
+<button type="button" onClick="{{st.pick}}" aria-pressed="{{st.pressed}}" style="min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; border: 1px solid {{st.bd}}; background: {{st.bg}}; color: {{st.fg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{st.dot}}; display: block"></span><span>{{st.num}} {{st.label}}</span></button>
+</sc-for>
+</div>
+<div style="border-top: 1px solid #232825; border-bottom: 1px solid #232825; padding: 28px 0; display: flex; flex-direction: column; gap: 14px; min-height: 150px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: {{accent}}">stage {{stageNum}} / {{stageTotal}} · {{stageLabel}}</span>
+<p style="margin: 0; max-width: 820px; font-size: clamp(19px, 2vw, 23px); line-height: 1.5; text-wrap: pretty">{{stageBody}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 360px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C">{{runStack}}</span>
+<a href="{{runHref}}" style="align-self: flex-start; padding: 8px 0; font-weight: 500; text-underline-offset: 5px; text-decoration-color: {{accent}}">{{runLinkLabel}}</a>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{prevStage}}" style="min-height: 44px; padding: 0 18px; border-radius: 4px; border: 1px solid #3A413C; background: transparent; color: #ECEFEA; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">← prev</button>
+<button type="button" onClick="{{nextStage}}" style="min-height: 44px; padding: 0 18px; border-radius: 4px; border: 1px solid {{accent}}; background: {{accent}}; color: #0A0C0B; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500">{{nextLabel}}</button>
+</div>
+</div>
+</article>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C">older checkpoints</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid #232825"><span><b style="font-weight: 600">Handwritten digit classifier</b> <span style="color: #9AA39C">— CNN on MNIST, 99% test accuracy</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C">TensorFlow / Keras</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid #232825"><span><b style="font-weight: 600">Superstore EDA dashboard</b> <span style="color: #9AA39C">— interactive sales, profit and regional trends</span></span><a href="https://public.tableau.com/app/profile/amir.karki" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; text-underline-offset: 5px; text-decoration-color: {{accent}}">Tableau Public ↗</a></li>
+</ul>
+</div>
+</section>
+<section id="weights" style="border-top: 1px solid #232825; padding: clamp(56px, 8vw, 104px) 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: {{accent}}">03 / weights</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 0.95; letter-spacing: -0.04em">What the model is made of.</h2>
+<p style="margin: 0; color: #C9CFC9; text-wrap: pretty">No skill bars. Tap a weight to see where it was used.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{skills}}" as="item" hint-placeholder-count="12">
+<button type="button" onClick="{{item.pick}}" aria-pressed="{{item.pressed}}" style="min-height: 44px; padding: 0 16px; border-radius: 4px; border: 1px solid {{item.bd}}; background: {{item.bg}}; color: {{item.fg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px">{{item.name}}</button>
+</sc-for>
+</div>
+<div style="background: #111412; border: 1px solid #232825; border-radius: 6px; padding: 22px 24px; min-height: 76px; box-sizing: border-box; display: flex; align-items: center">
+<sc-if value="{{skillIdle}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; color: #9AA39C">&gt; select a weight to trace it</p>
+</sc-if>
+<sc-if value="{{skillActive}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 19px; text-wrap: pretty"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: {{accent}}">{{skillName}}</span> → {{skillEvidence}}</p>
+</sc-if>
+</div>
+</section>
+<section id="log" style="border-top: 1px solid #232825; padding: clamp(56px, 8vw, 104px) 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: {{accent}}">04 / training log</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 0.95; letter-spacing: -0.04em">Training log.</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid #232825">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><span style="color: {{accent}}">epoch 01</span><span style="color: #9AA39C">Dec 2024</span></div>
+<div style="flex: 1 1 380px; min-width: 0"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Data Visualization certification, Kaggle</h3></div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid #232825">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><span style="color: {{accent}}">epoch 02</span><span style="color: #9AA39C">Nov 2025</span></div>
+<div style="flex: 1 1 380px; min-width: 0"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Data Science and Machine Learning Bootcamp, KrishAI Technologies</h3></div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid #232825">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><span style="color: {{accent}}">epoch 03</span><span style="color: #9AA39C">May – Aug 2026</span></div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Applied AI Engineering Intern, TechVest Global</h3><p style="margin: 0; color: #9AA39C; text-wrap: pretty">Built 5 specialized agents and the LangGraph orchestration for GovernAI in a three-person intern team; designed its Azure deployment, co-authored the technical docs and fixed the Git environment conflicts blocking teammates on Windows.</p></div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid #232825">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><span style="color: {{accent}}">epoch 04</span><span style="color: #9AA39C">2026</span></div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Venue Support Engineer, Lenovo · FIFA World Cup 2026, BC Place</h3><p style="margin: 0; color: #9AA39C; text-wrap: pretty">Level 2 support during live events: resolved 50+ hardware, software and connectivity issues with an average response time under 2 minutes.</p></div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid #232825">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><span style="color: {{accent}}">epoch 05</span><span style="color: #9AA39C">Oct – Nov 2026</span></div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Shipped the Turbofan MLOps pipeline to AWS</h3><p style="margin: 0; color: #9AA39C; text-wrap: pretty">Random forest at 19.5-cycle test RMSE (RUL capped at 125), made reproducible with DVC and MLflow, tested in CI and deployed continuously to AWS ECS.</p></div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid #232825">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><span style="color: {{accent}}">epoch 06</span><span style="color: #9AA39C">2026</span></div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Built a GPT from scratch</h3><p style="margin: 0; color: #9AA39C; text-wrap: pretty">A character-level transformer in PyTorch, trained on Tiny Shakespeare.</p></div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid #232825; border-bottom: 1px solid #232825">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><span style="color: {{accent}}">epoch 07</span><span style="color: #9AA39C">Dec 2026</span></div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Presented the deepfake detection capstone</h3><p style="margin: 0; color: #9AA39C; text-wrap: pretty">GRU and GenD video detector, with Group 7 at Fairleigh Dickinson University.</p></div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-bottom: 1px solid #232825">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><span style="color: {{accent}}">epoch 08</span><span style="color: #9AA39C">in training</span></div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Transformer, rebuilt from scratch</h3><p style="margin: 0; color: #9AA39C; text-wrap: pretty">An independent rebuild of the transformer architecture, written from first principles. Next checkpoint in the coming weeks.</p></div>
+</li>
+</ol>
+</section>
+<section id="card" style="border-top: 1px solid #232825; padding: clamp(56px, 8vw, 104px) 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: {{accent}}">05 / model card</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 0.95; letter-spacing: -0.04em">Model card.</h2>
+</div>
+<dl style="margin: 0; background: #111412; border: 1px solid #232825; border-radius: 6px; padding: 8px clamp(20px, 3vw, 32px); display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid #232825"><dt style="flex: 0 0 200px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C; padding-top: 3px">model</dt><dd style="margin: 0; flex: 1 1 360px; font-family: 'JetBrains Mono', ui-monospace, monospace">amir-karki</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid #232825"><dt style="flex: 0 0 200px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C; padding-top: 3px">base</dt><dd style="margin: 0; flex: 1 1 360px">BSc Information Technology, minor in Business Administration · Fairleigh Dickinson University, Vancouver · final year, expected May 2027</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid #232825"><dt style="flex: 0 0 200px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C; padding-top: 3px">eval</dt><dd style="margin: 0; flex: 1 1 360px">CGPA 3.48 / 4.00 · Dean's List (4 terms) · Honors List (2 terms)</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid #232825"><dt style="flex: 0 0 200px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C; padding-top: 3px">awards</dt><dd style="margin: 0; flex: 1 1 360px">Gregory H. Olsen Scholarship · Global Scholars Grant (top 15 students) · Global Scholar Program graduate</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid #232825"><dt style="flex: 0 0 200px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C; padding-top: 3px">fine-tuned on</dt><dd style="margin: 0; flex: 1 1 360px">Data Science and ML Bootcamp, KrishAI Technologies · Data Visualization, Kaggle</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid #232825"><dt style="flex: 0 0 200px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C; padding-top: 3px">community</dt><dd style="margin: 0; flex: 1 1 360px">Co-founder, FDU Student IT Club: tech meetups and workshops, mentored 30+ students · Volunteer, Covenant House outreach for homeless and at-risk youth</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid #232825"><dt style="flex: 0 0 200px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C; padding-top: 3px">currently training on</dt><dd style="margin: 0; flex: 1 1 360px">Rebuilding a transformer from scratch, independently: next checkpoint in the coming weeks</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 18px 0"><dt style="flex: 0 0 200px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #9AA39C; padding-top: 3px">intended use</dt><dd style="margin: 0; flex: 1 1 360px">ML Engineer, AI Engineer and Data Scientist roles · Vancouver or anywhere in Canada</dd></div>
+</dl>
+</section>
+<section id="deploy" style="border-top: 1px solid #232825; padding: clamp(64px, 9vw, 128px) 0 clamp(56px, 8vw, 96px); display: flex; flex-direction: column; gap: 32px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: {{accent}}">06 / deploy</span>
+<sc-if value="{{complete}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; align-self: flex-start; padding: 12px 16px; border: 1px solid {{accent}}; border-radius: 4px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: {{accent}}">100% explored. You opened every stage and asked every question. We would work well together.</p>
+</sc-if>
+<h2 style="margin: 0; max-width: 1000px; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: clamp(48px, 8.5vw, 120px); line-height: 0.9; letter-spacing: -0.05em; text-wrap: balance">Deploy <span style="color: {{accent}}">amir-karki</span> to your team.</h2>
+<p style="margin: 0; max-width: 620px; color: #C9CFC9; font-size: 19px; text-wrap: pretty">Looking for ML Engineer, AI Engineer and Data Scientist roles in Vancouver or anywhere in Canada.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="lift" href="mailto:karkiamir417@gmail.com" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: {{accent}}; color: #0A0C0B; font-weight: 600; text-decoration: none; border-radius: 4px">karkiamir417@gmail.com</a>
+<a class="lift" href="https://www.linkedin.com/in/amirkarki" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1px solid #3A413C; font-weight: 500; text-decoration: none; border-radius: 4px">LinkedIn ↗</a>
+<a class="lift" href="https://github.com/Amir-karki" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1px solid #3A413C; font-weight: 500; text-decoration: none; border-radius: 4px">GitHub ↗</a>
+<a class="lift" href="/resume.pdf" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1px solid #3A413C; font-weight: 500; text-decoration: none; border-radius: 4px">Resume (PDF) ↓</a>
+</div>
+</section>
+<footer style="border-top: 1px solid #232825; padding: 24px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9AA39C"><span>amir-karki.ckpt · Vancouver, BC · 2026</span><span>explored {{pct}}%</span></footer>
+</div>
+</div>
+</template>
+<script>
+class DCLogic {
+constructor(props) { this.props = props || {}; }
+setState(part) { this.state = Object.assign({}, this.state, part); if (this._render) this._render(); }
+}
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.LINES = [
+'I take models from notebook to production.',
+'I build agents that audit other AI systems.',
+'I wrote a GPT from scratch to see how attention really works.',
+'I am looking for ML and AI engineering roles in Canada.'
+];
+this.RUNS = [
+{
+id: 'turbofan', code: 'RUN-01', title: 'Turbofan engine failure prediction', status: 'deployed → torn down',
+kicker: 'MLOps · predictive maintenance · Oct – Nov 2026',
+blurb: "Predicts the remaining useful life of jet engines from NASA's C-MAPSS sensor data, and ships itself: a push to GitHub runs the tests, builds the container and deploys to AWS with no manual steps.",
+stack: 'scikit-learn · DVC · MLflow · Optuna · FastAPI · Docker · GitHub Actions · AWS ECS / ECR / S3 · Evidently', href: 'https://github.com/Amir-karki/predictive-maintenance-mlops', linkLabel: 'View on GitHub ↗',
+stages: [
+['Data', "Explored NASA's C-MAPSS FD001 sensor data: 6 sensors carry no information, and wear only shows in an engine's last 100–150 cycles, so remaining life is capped at 125 cycles."],
+['Features', '45 features: each of 15 sensors as its raw value plus a 10-cycle rolling mean and standard deviation, computed per engine from past cycles only. Validation RMSE fell from 17.3 to 16.6.'],
+['Model', "A scikit-learn random forest, tuned with Optuna and tracked in MLflow. Test RMSE of 19.5 cycles on NASA's 100 held-out engines with remaining life capped at 125 (20.4 uncapped)."],
+['Reproduce', 'DVC pipelines and versioned data rebuild the model from one params file. A new model is promoted to @champion in the MLflow registry only if it beats the current one.'],
+['Serve', 'A FastAPI service with validated inputs, packaged in Docker. GitHub Actions runs pytest and a container smoke test on every push.'],
+['Deploy', 'Keyless OIDC sign-in to AWS, the pinned model pulled from S3 and version-checked, the image pushed to ECR tagged with its commit SHA, then deployed to ECS on Fargate. Verified live, then removed with a teardown workflow.'],
+['Drift', "An Evidently report compares FD001 with FD002. All 15 sensors drift; FD002's six operating conditions and a near-constant sensor explain much of it."]
+]
+},
+{
+id: 'governai', code: 'RUN-02', title: 'GovernAI — GenAI governance engine', status: 'built in a 3-person team',
+kicker: 'Multi-agent AI · TechVest Global internship · May – Aug 2026',
+blurb: 'A multi-agent LangGraph pipeline that audits production AI systems against regulatory frameworks like the EU AI Act, and returns confidence-scored verdicts with an append-only audit trail.',
+stack: 'LangGraph · LangSmith · DeepEval · FastAPI · Pydantic v2 · PostgreSQL + pgvector · Celery / Redis · Docker · Azure', href: 'https://github.com/Amir-karki', linkLabel: 'GitHub profile ↗',
+stages: [
+['Context Assembly', "Collects what an audit needs into the pipeline's shared state, which I built as append-only records on PostgreSQL / JSONB, so nothing is ever overwritten."],
+['Orchestrator', 'The LangGraph orchestration I built routes work to the right specialists. Routing is kept deterministic in code instead of being left to an LLM.'],
+['Specialist Agents', 'I built 5 specialized agents, starting with the Bias Auditor, which checks model behaviour for bias against the EU AI Act and became the reference for the rest. Governance and target-model LLM clients are isolated, and every target output is sanitised before review.'],
+['Deliberation Council', "A council weighs the specialists' findings into confidence-scored verdicts. Scoring stays deterministic, and I tested the Risk Scorer with property-based tests (Hypothesis)."],
+['Action & Reporting', 'Every decision lands in an append-only audit trail. I also helped build role-based access control across 6 user roles and 18 permissions, and designed the Azure deployment (Container Apps, PostgreSQL Flexible Server, Static Web Apps, Key Vault, AI Foundry).']
+]
+},
+{
+id: 'capstone', code: 'RUN-03', title: 'Deepfake video detection', status: 'presented Dec 2026',
+kicker: 'University capstone · Group 7 · Dec 2026',
+blurb: 'A deepfake video detector built around GRU and GenD models by our capstone team, presented at Fairleigh Dickinson University in December 2026.',
+stack: 'GRU · GenD · deep learning', href: 'https://github.com/SanskarBajimaya/Capstone---GRU-and-GenD-Deepfake-Detector-', linkLabel: 'View on GitHub ↗',
+stages: [
+['Compression', 'My part of a shared team effort: comparing the detector on compressed video at different compression levels.'],
+['GenD vs GenD + GRU', 'I also compared GenD on its own against GenD combined with a GRU.']
+]
+},
+{
+id: 'gpt', code: 'RUN-04', title: 'GPT from scratch', status: 'trained on Tiny Shakespeare',
+kicker: 'Transformers · PyTorch · 2026',
+blurb: "A character-level, decoder-only transformer implemented from first principles in PyTorch, with Andrej Karpathy's lecture as the reference, and trained on Tiny Shakespeare. Attention understood at the level of the code, not the library call. Version 2, an independent rebuild, is in training now.",
+stack: 'Python · PyTorch', href: 'https://github.com/Amir-karki', linkLabel: 'Repo going public soon · GitHub ↗',
+stages: [
+['Tokenize', 'Turns the Tiny Shakespeare text into a sequence of characters, each mapped to an integer id.'],
+['Embed', 'Token and position embeddings, so the model knows which character it is looking at and where it sits.'],
+['Attend', 'Masked multi-head self-attention: each character looks back at the ones before it, never ahead.'],
+['Stack', 'Feed-forward layers, residual connections and layer norm, stacked into transformer blocks.'],
+['Generate', 'Samples one character at a time to write new Shakespeare-style text.'],
+['v2 · next', 'Next checkpoint: rebuilding the transformer from scratch on my own, from first principles. Shipping in the coming weeks.']
+]
+}
+];
+this.QS = [
+{ q: 'Have you deployed a model to the cloud?', a: 'Yes. My Turbofan pipeline goes from a GitHub push to tests, a Docker build and a live deploy on AWS ECS, with no manual steps. It ran end to end, then I tore it down to keep costs at zero.', run: 0, stage: 5, label: 'Open RUN-01 · Deploy' },
+{ q: 'Can you build AI agents?', a: 'I built 5 specialist agents and the LangGraph orchestration for GovernAI during my TechVest internship, starting with a Bias Auditor that checks models against the EU AI Act.', run: 1, stage: 2, label: 'Open RUN-02 · Specialist Agents' },
+{ q: 'Do you really understand transformers?', a: 'I built a GPT from scratch in PyTorch: embeddings, masked multi-head self-attention, residual blocks and layer norm, trained on Tiny Shakespeare. Version 2, an independent rebuild of the transformer, is in training now.', run: 3, stage: 2, label: 'Open RUN-04 · Attend' },
+{ q: 'How do you handle pressure?', a: 'At BC Place during FIFA World Cup 2026, I resolved 50+ hardware, software and connectivity issues for Lenovo during live events, averaging under 2 minutes per response.', run: -1, href: '#log', label: 'Open the training log' },
+{ q: 'Do you work well with people?', a: 'I built GovernAI in a three-person intern team, delivered my capstone with Group 7, and co-founded the FDU Student IT Club, where I mentored 30+ students.', run: 2, stage: 0, label: 'Open RUN-03 · capstone' }
+];
+this.SKILLS = [
+['PyTorch', 'GPT from scratch (RUN-04)'],
+['Transformers', 'GPT from scratch: masked multi-head self-attention, built by hand'],
+['RNNs · LSTMs · GRUs', 'Deepfake detection capstone, built around a GRU (RUN-03)'],
+['CNNs', 'MNIST digit classifier, 99% test accuracy'],
+['TensorFlow / Keras', 'MNIST digit classifier'],
+['scikit-learn', 'Turbofan random forest (RUN-01); regression, classification and feature engineering'],
+['MLflow · DVC', 'Turbofan: experiment tracking, a model registry with a champion gate, versioned data and pipelines'],
+['Optuna', 'Turbofan hyperparameter tuning'],
+['Evidently', 'Turbofan drift report, FD001 vs FD002'],
+['LangGraph', 'GovernAI orchestration (RUN-02)'],
+['LangSmith · DeepEval', 'GovernAI tracing and evaluation'],
+['FastAPI · Pydantic v2', 'GovernAI backend'],
+['PostgreSQL · pgvector', "GovernAI's append-only state and audit trail"],
+['Celery · Redis', 'GovernAI task queue'],
+['Hypothesis', "Property-based tests for GovernAI's Risk Scorer"],
+['Docker', 'Turbofan model service and the GovernAI stack'],
+['GitHub Actions', 'Turbofan CI/CD: tests on every push, deploy on green (RUN-01)'],
+['AWS ECS · ECR · S3', 'Turbofan continuous deployment on Fargate, with keyless OIDC sign-in and least-privilege IAM'],
+['Azure', 'GovernAI deployment design: Container Apps, Key Vault, AI Foundry'],
+['SQL · pandas · NumPy', 'Data wrangling and exploratory analysis'],
+['Tableau', 'Superstore EDA dashboard on Tableau Public'],
+['Git · Linux · Jupyter', 'Daily drivers; also untangled the GovernAI team’s Git setup on Windows']
+];
+var t = 0;
+for (var i = 0; i < this.RUNS.length; i++) t += this.RUNS[i].stages.length;
+this.TOTAL = t + this.QS.length;
+this.hold = 0;
+this.reduce = false;
+this.state = { line: 0, chars: 0, q: -1, qChars: 0, run: 0, stage: 0, seen: {}, skill: -1 };
+}
+componentDidMount() {
+try { this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { this.reduce = false; }
+this.timer = setInterval(() => this.tick(), 45);
+}
+componentWillUnmount() {
+if (this.timer) clearInterval(this.timer);
+}
+tick() {
+var s = this.state;
+var next = {};
+var changed = false;
+var line = this.LINES[s.line];
+if (s.chars < line.length) {
+next.chars = this.reduce ? line.length : s.chars + 1;
+changed = true;
+} else if (this.hold < (this.reduce ? 120 : 60)) {
+this.hold += 1;
+} else {
+this.hold = 0;
+next.line = (s.line + 1) % this.LINES.length;
+next.chars = 0;
+changed = true;
+}
+if (s.q >= 0) {
+var a = this.QS[s.q].a;
+if (s.qChars < a.length) {
+next.qChars = this.reduce ? a.length : Math.min(a.length, s.qChars + 2);
+changed = true;
+}
+}
+if (changed) this.setState(next);
+}
+mark(key) {
+var seen = Object.assign({}, this.state.seen);
+seen[key] = true;
+return seen;
+}
+go(run, stage) {
+var seen = Object.assign({}, this.state.seen);
+seen[this.RUNS[run].id + ':' + stage] = true;
+this.setState({ run: run, stage: stage, seen: seen });
+}
+renderVals() {
+var self = this;
+var s = this.state;
+var accent = this.props.accent ?? '#C8F04A';
+var seen = s.seen;
+var pct = Math.min(100, Math.round(Object.keys(seen).length / this.TOTAL * 100));
+var runs = this.RUNS.map(function (r, i) {
+var on = i === s.run;
+var done = 0;
+for (var j = 0; j < r.stages.length; j++) if (seen[r.id + ':' + j]) done++;
+return {
+code: r.code, title: r.title, status: r.status,
+progress: done + '/' + r.stages.length + ' explored',
+pressed: on ? 'true' : 'false',
+bg: on ? accent : '#111412', fg: on ? '#0A0C0B' : '#ECEFEA', sub: on ? '#0A0C0B' : '#9AA39C', bd: on ? accent : '#232825',
+open: function () { self.go(i, 0); }
+};
+});
+var run = this.RUNS[s.run];
+var stages = run.stages.map(function (st, j) {
+var on = j === s.stage;
+var was = !!seen[run.id + ':' + j];
+return {
+num: (j < 9 ? '0' : '') + (j + 1), label: st[0],
+pressed: on ? 'true' : 'false',
+bg: on ? accent : 'transparent', fg: on ? '#0A0C0B' : '#ECEFEA', bd: on ? accent : '#3A413C',
+dot: on ? '#0A0C0B' : (was ? accent : '#3A413C'),
+pick: function () { self.go(s.run, j); }
+};
+});
+var cur = run.stages[s.stage];
+var last = s.stage >= run.stages.length - 1;
+var qs = this.QS.map(function (q, k) {
+var on = k === s.q;
+var was = !!seen['q:' + k];
+return {
+q: q.q, pressed: on ? 'true' : 'false',
+mark: on ? '●' : (was ? 'asked' : '→'),
+bg: on ? accent : '#111412', fg: on ? '#0A0C0B' : '#ECEFEA', bd: on ? accent : '#232825',
+ask: function () { self.setState({ q: k, qChars: 0, seen: self.mark('q:' + k) }); }
+};
+});
+var q = s.q >= 0 ? this.QS[s.q] : null;
+var skills = this.SKILLS.map(function (sk, k) {
+var on = k === s.skill;
+return {
+name: sk[0], pressed: on ? 'true' : 'false',
+bg: on ? accent : 'transparent', fg: on ? '#0A0C0B' : '#ECEFEA', bd: on ? accent : '#3A413C',
+pick: function () { self.setState({ skill: k }); }
+};
+});
+var sk = s.skill >= 0 ? this.SKILLS[s.skill] : null;
+return {
+accent: accent,
+pct: pct,
+complete: pct >= 100,
+heroText: this.LINES[s.line].slice(0, s.chars),
+runs: runs,
+stages: stages,
+runCode: run.code, runKicker: run.kicker, runTitle: run.title, runBlurb: run.blurb,
+runStack: run.stack, runHref: run.href, runLinkLabel: run.linkLabel,
+stageNum: s.stage + 1, stageTotal: run.stages.length, stageLabel: cur[0], stageBody: cur[1],
+nextLabel: last ? 'next run →' : 'next stage →',
+prevStage: function () {
+if (s.stage > 0) self.go(s.run, s.stage - 1);
+else { var r = (s.run + self.RUNS.length - 1) % self.RUNS.length; self.go(r, self.RUNS[r].stages.length - 1); }
+},
+nextStage: function () {
+if (!last) self.go(s.run, s.stage + 1);
+else self.go((s.run + 1) % self.RUNS.length, 0);
+},
+qs: qs,
+qIdle: !q, qActive: !!q,
+qText: q ? q.q : '',
+qAnswer: q ? q.a.slice(0, s.qChars) : '',
+qDone: q ? s.qChars >= q.a.length : false,
+qHref: q ? (q.run >= 0 ? '#runs' : q.href) : '#ask',
+qEvidenceLabel: q ? q.label : '',
+qEvidence: function () { if (q && q.run >= 0) self.go(q.run, q.stage); },
+skills: skills,
+skillIdle: !sk, skillActive: !!sk,
+skillName: sk ? sk[0] : '', skillEvidence: sk ? sk[1] : ''
+};
+}
+}
+(function () {
+var HOLE = /\{\{\s*([\w.]+)\s*\}\}/g, WHOLE = /^\{\{\s*([\w.]+)\s*\}\}$/;
+function get(scope, path) { return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, scope); }
+function fill(str, scope) { return str.replace(HOLE, function (_, p) { var v = get(scope, p); return v == null ? '' : v; }); }
+function compile(t, ups) {
+if (t.nodeType === 3) {
+var text = document.createTextNode(t.nodeValue);
+if (t.nodeValue.indexOf('{{') > -1) ups.push(function (s) { var v = fill(t.nodeValue, s); if (text.nodeValue !== v) text.nodeValue = v; });
+return text;
+}
+if (t.nodeType !== 1) return null;
+if (t.localName === 'sc-if' || t.localName === 'sc-for') return block(t, ups);
+var el = document.importNode(t, false);
+Array.from(t.attributes).forEach(function (a) {
+var name = a.name, val = a.value;
+if (name.indexOf('on') === 0) {
+el.removeAttribute(name);
+var m = val.match(WHOLE), scope;
+if (!m) return;
+ups.push(function (s) { scope = s; });
+el.addEventListener(name.slice(2), function (e) { var fn = get(scope, m[1]); if (fn) fn(e); });
+} else if (val.indexOf('{{') > -1) {
+el.removeAttribute(name);
+ups.push(function (s) { var v = fill(val, s); if (el.getAttribute(name) !== v) el.setAttribute(name, v); });
+}
+});
+t.childNodes.forEach(function (c) { var n = compile(c, ups); if (n) el.appendChild(n); });
+return el;
+}
+function block(t, ups) {
+var anchor = document.createComment(''), isFor = t.localName === 'sc-for', as = t.getAttribute('as'), live = [];
+var path = t.getAttribute(isFor ? 'list' : 'value').match(WHOLE)[1];
+function add() {
+var item = { ups: [], start: document.createComment(''), end: document.createComment('') };
+var frag = document.createDocumentFragment();
+frag.appendChild(item.start);
+t.childNodes.forEach(function (c) { var n = compile(c, item.ups); if (n) frag.appendChild(n); });
+frag.appendChild(item.end);
+anchor.parentNode.insertBefore(frag, anchor);
+live.push(item);
+return item;
+}
+function drop() {
+var item = live.pop(), n = item.start;
+while (n !== item.end) { var next = n.nextSibling; n.remove(); n = next; }
+n.remove();
+}
+ups.push(function (s) {
+var v = get(s, path), list = isFor ? (v || []) : (v ? [null] : []);
+while (live.length > list.length) drop();
+list.forEach(function (entry, i) {
+var item = live[i] || add(), scope = s;
+if (isFor) { scope = Object.create(s); scope[as] = entry; }
+item.ups.forEach(function (f) { f(scope); });
+});
+});
+return anchor;
+}
+var ups = [], root = document.createDocumentFragment();
+document.getElementById('tpl').content.childNodes.forEach(function (c) { var n = compile(c, ups); if (n) root.appendChild(n); });
+var app = new Component({ accent: '#C8F04A' });
+app._render = function () { var vals = app.renderVals(); ups.forEach(function (f) { f(vals); }); };
+document.getElementById('app').appendChild(root);
+app._render();
+app.componentDidMount();
+if (location.hash) { var target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
+})();
+</script>
+</body>
 </html>
